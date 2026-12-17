@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="appBackground">#FFF4F6FB</color>
+    <color name="adBackground">#FFFFFFFF</color>
+    <color name="statusBar">#1B4DFF</color>
+    <color name="iconBackground">#1B4DFF</color>
+</resources>
