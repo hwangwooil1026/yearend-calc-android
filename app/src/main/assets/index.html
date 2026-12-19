@@ -188,7 +188,38 @@
     transition:all .2s ease;z-index:60
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media print{.theme-btn,.mini,.actions,.chips{display:none}body{background:#fff}}
+  .guide-btn{
+    display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;
+    text-decoration:none;font:inherit;border:1px solid var(--line);background:var(--field);color:var(--text);
+    cursor:pointer;transition:transform .12s ease
+  }
+  .guide-btn:active{transform:scale(.98)}
+  .guide-btn .ico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(27,77,255,.12);display:grid;place-items:center;font-size:15px}
+  .guide-btn strong{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .guide-btn small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
+  .guide-btn .arrow{margin-left:auto;font-weight:800;color:var(--brand);font-size:16px}
+  .result .guide-btn{margin-top:14px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+  .result .guide-btn .ico{background:rgba(255,255,255,.2)}
+  .result .guide-btn small{color:rgba(255,255,255,.82)}
+  .result .guide-btn .arrow{color:#fff}
+  .hero-guide{
+    display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 13px;border-radius:999px;
+    background:#fff;color:#1236b8;font-size:12.5px;font-weight:800;text-decoration:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative;z-index:1
+  }
+  .hero-guide:active{transform:scale(.97)}
+  .calc-cta{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .calc-btn{
+    width:100%;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;color:#fff;
+    background:linear-gradient(135deg,#1b4dff,#0b2a8a);border:0;border-radius:16px;padding:17px 18px;
+    cursor:pointer;box-shadow:0 12px 28px rgba(18,45,150,.28)
+  }
+  .calc-btn:active{transform:scale(.985)}
+  .calc-hint{font-size:11.5px;color:var(--muted);text-align:center}
+  .guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;align-items:center}
+  .guide-links a{color:var(--brand);text-decoration:none;font-weight:700;border-bottom:1px solid rgba(27,77,255,.3)}
+  #resultCard{scroll-margin-top:12px}
+  @media print{.theme-btn,.mini,.actions,.chips,.hero-guide,.calc-cta,.guide-btn{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -203,6 +234,7 @@
       <span class="tag">2027년 2월 연말정산</span>
       <span class="tag">참고용 추정</span>
     </div>
+    <a class="hero-guide" href="https://buziebeak.tistory.com/category/%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" target="_blank" rel="noopener">📚 내 공제 꿀팁 자세히 보기 →</a>
   </header>
 
   <div class="layout">
@@ -220,6 +252,11 @@
           <div class="rbox"><span>과세표준</span><b id="taxBase">0원</b></div>
         </div>
         <div class="rnote" id="withheldNote">회사 원천징수액을 모르면 “공제 반영 전(추정)”과의 차이를 환급액으로 보여드립니다. 실제 기납부세액을 넣으면 더 정확해집니다.</div>
+        <a class="guide-btn" href="https://buziebeak.tistory.com/category/%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" target="_blank" rel="noopener" aria-label="내 공제 꿀팁 자세히 보기 - 티스토리 연말정산 시리즈(외부 브라우저로 열림)">
+          <span class="ico">📚</span>
+          <span><strong>내 공제 꿀팁 자세히 보기</strong><small>티스토리 연말정산 시리즈에서 더 자세히</small></span>
+          <span class="arrow">→</span>
+        </a>
       </section>
 
       <section class="card">
@@ -360,6 +397,15 @@
         </div>
       </details>
 
+      <section class="card" id="calcCta">
+        <h2><span class="num">₩</span>예상 환급액 계산</h2>
+        <p class="lead">입력을 마쳤다면 버튼을 눌러 결과를 확인하세요. 입력값을 바꾸면 결과도 바로 바뀝니다.</p>
+        <div class="calc-cta">
+          <button class="calc-btn" type="button" id="calcBtn">환급액 계산하기</button>
+          <span class="calc-hint">결과는 참고용 추정이며 실제 환급액은 다를 수 있어요.</span>
+        </div>
+      </section>
+
       <section class="card">
         <h2><span class="num">≡</span>공제 내역</h2>
         <p class="lead">내가 받는 공제를 금액순으로 보여드립니다.</p>
@@ -370,6 +416,20 @@
         <h2><span class="num">₩</span>같이 확인해볼 지원금</h2>
         <p class="lead">연말정산과 별개로 신청해야 받을 수 있는 것들입니다.</p>
         <ul class="list" id="benefits"></ul>
+      </section>
+
+      <section class="card" id="guideCard">
+        <h2><span class="num">📚</span>절세 가이드</h2>
+        <p class="lead">연말정산 시리즈 글에서 공제 항목별 조건과 절세 팁을 더 자세히 확인해 보세요.</p>
+        <a class="guide-btn" href="https://buziebeak.tistory.com/category/%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" target="_blank" rel="noopener">
+          <span class="ico">📚</span>
+          <span><strong>내 공제 꿀팁 자세히 보기</strong><small>티스토리 연말정산 시리즈 (외부 브라우저로 열림)</small></span>
+          <span class="arrow">→</span>
+        </a>
+        <div class="guide-links">
+          <a href="https://buziebeak.tistory.com" target="_blank" rel="noopener">티스토리 블로그 전체 보기</a>
+        </div>
+        <p class="hint">버튼을 누르면 휴대폰 기본 브라우저(크롬 등)로 티스토리 글이 열립니다.</p>
       </section>
 
       <details class="card">
@@ -861,6 +921,19 @@
   }
 
   function bindActions() {
+    $("calcBtn").addEventListener("click", function () {
+      render();
+      // 앱(Android WebView)에서는 전면 광고를 1회 요청합니다.
+      // 앱이 쿨다운(90초)이나 세션 한도(2회) 안이면 광고를 띄우지 않습니다.
+      try {
+        if (window.AndroidApp && typeof window.AndroidApp.requestInterstitial === "function") {
+          window.AndroidApp.requestInterstitial();
+        }
+      } catch (e) {}
+      $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      toast("환급액을 계산했어요");
+    });
+
     $("resetBtn").addEventListener("click", function () {
       var defaults = { gross: 4500, creditCard: 1500, debitCard: 700, market: 0, transit: 0, rent: 0, pensionSaving: 0, irp: 0, medical: 0, education: 0, donation: 0, insurance: 0, culture: 0, withheld: "" };
       Object.keys(defaults).forEach(function (k) { $(k).value = defaults[k] === "" ? "" : Number(defaults[k]).toLocaleString("en-US"); });

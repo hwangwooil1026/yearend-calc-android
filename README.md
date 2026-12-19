@@ -6,10 +6,10 @@ Korean Year-End Tax Calculator · Android WebView 앱 + AdMob 배너 + GitHub Ac
 | --- | --- |
 | 패키지 | `com.openhandworld.yearendcalc` |
 | 앱 이름 | 돈되는 연말정산 계산기 |
-| 버전 | 1.0.0 (versionCode 1) |
+| 버전 | 1.0.1 (versionCode 2) |
 | minSdk / targetSdk | 24 / 36 |
-| 광고 | Google Mobile Ads 25.6.0, 하단 배너 1개 |
-| 화면 | `app/src/main/assets/index.html` (단일 파일, 오프라인 동작) |
+| 광고 | Google Mobile Ads 25.6.0, 하단 배너 1개 + 전면 광고(환급액 계산하기 버튼·90초 쿨다운·세션당 2회) |
+| 화면 | `app/src/main/assets/index.html` (단일 파일, 오프라인 동작) — 티스토리 「내 공제 꿀팁 자세히 보기」 버튼은 외부 브라우저로 열림 |
 
 ## 폴더 구조
 
@@ -80,6 +80,7 @@ base64 -w 0 upload-keystore.jks > keystore.b64   # macOS: base64 -i upload-keyst
 ```xml
 <string name="admob_app_id" translatable="false">ca-app-pub-2976640665747851~3804295743</string>
 <string name="banner_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/1630750517</string>
+<string name="interstitial_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/9240419868</string>
 ```
 
 1. <https://admob.google.com> → **앱 → 앱 추가 → Android** → 앱 이름·패키지 `com.openhandworld.yearendcalc` 입력 → **앱 ID**(`ca-app-pub-…~…`) 복사.
